@@ -54,6 +54,6 @@
 
 ## 池子矩阵（2026-11-30）
 
-- RankIC: {'sz50': -0.0031, 'hs300': nan, 'zz500': nan, 'hs800': nan, 'zz1000': nan, 'hs1800': nan, 'ALL': nan}
-- ICIR: {'sz50': -0.02, 'hs300': nan, 'zz500': nan, 'hs800': nan, 'zz1000': nan, 'hs1800': nan, 'ALL': nan}
-- IC 最高池（**观测值，非推荐**）: sz50
+- RankIC: {'sz50': nan, 'hs300': nan, 'zz500': nan, 'hs800': nan, 'zz1000': nan, 'hs1800': -0.0035, 'ALL': nan}
+- ICIR: {'sz50': nan, 'hs300': nan, 'zz500': nan, 'hs800': nan, 'zz1000': nan, 'hs1800': -0.07, 'ALL': nan}
+- IC 最高池（**观测值，非推荐**）: hs1800
