@@ -13,10 +13,32 @@
 - 项目阶段：Phase 1/2 完成；Phase 3 生产化三大件（监控/影子账户/风险约束中性化）齐；DSR/PBO 门禁已落地
 - 交接性质：常规基线（信息量大，务必读完 §2 限频陷阱 + 本段 PIT 坑再动手）
 
-## 🆕 最新快照（2026-11-30 晚 · 第60轮 · 常规维护轮：步骤1 无干净候选 skip(K=0) + PIT体检零新脏读(f0010a已交付不自动重测) + P4矩阵hs1800 76/96 + P5基线age10.99天<30 skip(11-19刚重算) + 月报2026-11重刷 + 双线例行自检全过）
+## 🆕 最新快照（2026-12-02 晚 · 第62轮 · 常规维护轮：步骤1 无干净候选 skip(K=0) + PIT体检零新脏读(f0010a已交付不自动重测) + P4矩阵hs1800 76/96 + P5基线age12.99天<30 skip + 月报2026-12重刷 + 双线例行自检全过）
 
 > 本段为最新交接快照，续作以本段为准。详细历史基线见 `docs/HANDOFF-2026-08-06.md`。
 > 上一轮（2026-08-08 晚 cron）已完成：拦下 `market_cap` 假 PIT 系统性坑 + `s0002x` 第二信号出包 + 策略组对接三件套（JSON 适配器 / exec_lag 钢印 / issue 草稿）+ 156 项 pytest 全绿。本轮（08-10）是把上轮拦下的坑彻底闭环：三包 f-code 按 PIT 真口径重建完毕。
+
+### 2026-12-02 晚 推进器（cron 自动 · 第62轮 · 常规维护轮：步骤1 无干净候选 skip(K=0) + PIT体检零新脏读(f0010a已交付不自动重测) + P4矩阵hs1800 76/96 + P5基线age12.99天<30 skip + 月报2026-12重刷 + 双线例行自检全过）
+
+- 步骤0 数据就绪：5756 parquet ≥1500 → 跳过补拉。
+- 步骤0.5 PIT 体检：逐类 grep 全仓 compute 真实读脏 `market_cap`——唯一命中仍为**已交付** `f0010a`（`zoo_basics.py:111` `mcap = day["market_cap"]`，size_log_mcap，09-01 已登记 `.cache/pending_handoff.md`，本轮无重复追加）；`feature_factory.py:23/:207` 已 `pit_float_mcap`；`signals/` 全 PIT-clean；registry 100 codes=100 dirs，研究中待出包=0 → 零新脏读、零新 PIT 重测。
+- 步骤1 灵感池消费：**SKIP（K=0 无干净候选出包）**。全量 171 条（validated 61 / archived 37 / deferred 8 / hypothesized 63 / in_pipeline 2）；63 条 hypothesized 脚本筛出 15 条无四大阻塞词项，逐条核实全部为 `meta:` 组合层/regime/ML第三腿（隐性动量暴露/多异象并发度ADD/截面拓扑异常/宏观冲击/日历季节等）、同质化暂缓（DRI/DRIF/成本偏离/共尾/放量事件簇）、诊断类非因子，其余为 `data_blocked` 需新源；可出包单因子=0，研究中待出包=0。连续第六十二轮印证「纯面板/PIT 已无干净候选」。hypothesized 维持 63。
+- 步骤2/3 自检：P4 矩阵 `ic_matrix_2026-10-16.csv` hs1800 列 **76/96 非空**（≥2）→ 跳过；P5 基线 `ic_overnight_intraday_hs800.csv` mtime 11-19 21:15（脚本权威 age **18707.5min≈12.99天<30天**）→ 按规则跳过 baseline，仅重跑月报 `monthly_review.py report --month 2026-12` EXIT=0（本轮 21:02 刷新；本月 0 交易日月初正常，滚动衰减末 3 月 IC 0.0345/0.0561 未衰减）；基线下次到期约 12-19；P7/f0003a 三包齐跳过；信号注册表 `s0001x`–`s0004x` 4 行 current、card 核心三项齐（exec_lag=1 钢印在案）跳过。
+- 步骤4 看板刷新：因子 已交付=100 / 研究中=3(fcode-less 模块) / 灵感池=71(=hypothesized 63+deferred 8) / 已归档=37 / 已拒绝=0；信号 已交付=4。board mtime 本轮回生成（2026-12-02 21:02）。
+- 步骤6c CHANGELOG：skip（无候选消费）。
+- 步骤7 内联自检 5 项全过：board mtime<24h / 矩阵 hs1800 非空(76/96) / 月报 2026-12 存在 / 信号注册表存在 / hypothesized 维持 63（步骤1 跳过满足）。未写 health_status.json。
+  - 仍待主理人（勿自行拍板）：① f0010a PIT 复查（已交付读脏列，交人工）；② f0098a/f0099a 冗余twin 是否合并/保留作参考；③ i20261015-003 极端应计同质化 f0068a 是否正式归档；④ 63 条 hypothesized data_blocked/meta 项是否接入新源或归档；⑤ ⚠ P4 矩阵 hs1800 76/96——确认 universe_hint 缺陷是否已真正修复；⑥ 全局冗余矩阵 100×100 仍停 10-15；⑦ 历史冗余对回退/合并；PBO 恒 null（真缺口）。
+
+### 2026-12-02 上午 推进器（cron 自动 · 第61轮 · 常规维护轮：步骤1 无干净候选 skip(K=0) + PIT体检零新脏读(f0010a已交付不自动重测) + P4矩阵hs1800 76/96 + P5基线age12.5天<30 skip + 🔴跨月新建月报2026-12 + 双线例行自检全过）
+
+- 步骤0 数据就绪：3160 parquet ≥1500 → 跳过补拉。
+- 步骤0.5 PIT 体检：逐类 grep 全仓 compute 真实读脏 `market_cap`——唯一命中仍为**已交付** `f0010a`（`zoo_basics.py:108/111` `mcap = day["market_cap"]`，size_log_mcap，09-01 已登记 `.cache/pending_handoff.md`，本轮无重复追加）；`feature_factory.py:23/:205` 已 `pit_float_mcap`；`signals/` 全 PIT-clean（仅注释提及）；registry 100 codes=100 dirs，研究中待出包=0 → 零新脏读、零新 PIT 重测。
+- 步骤1 灵感池消费：**SKIP（K=0 无干净候选出包）**。全量 171 条（validated 61 / archived 37 / deferred 8 / hypothesized 63 / in_pipeline 2）；63 条 hypothesized 严格口径复核，脚本筛出 3 条无阻塞词项逐条核实全部为 `meta:` 非单因子（隐性动量暴露分析 / 多异象并发度 ADD / 截面拓扑异常），其余为 `data_blocked` 需新源、同质化暂缓、诊断类非因子；可出包单因子=0，研究中待出包=0。连续第六十一轮印证「纯面板/PIT 已无干净候选」。hypothesized 维持 63。
+- 步骤2/3 自检：P4 矩阵 `ic_matrix_2026-10-16.csv` hs1800 列 **76/96 非空**（≥2）→ 跳过；P5 基线 `ic_overnight_intraday_hs800.csv` mtime 11-19 21:15（脚本权威 age **18057min≈12.54天<30天**）→ 按规则跳过 baseline；🔴 **当前已跨月（2026-12），月报路径动态取当月**，本轮新建 `research/monthly/2026-12.md` 成功（EXIT=0，10:14 生成；本月 0 交易日属月初正常，滚动衰减末 3 月 IC 0.0345/0.0561 未衰减）；基线下次到期约 12-19；P7/f0003a 三包齐跳过；信号注册表 `s0001x`–`s0004x` 4 行 current、card 核心三项齐（方向命中/Sharpe/exec_lag=1 钢印在案）跳过。
+- 步骤4 看板刷新：因子 已交付=100 / 研究中=3(fcode-less 模块) / 灵感池=71(=hypothesized 63+deferred 8) / 已归档=37 / 已拒绝=0；信号 已交付=4。board mtime 本轮回生成（2026-12-02 10:14）。
+- 步骤6c CHANGELOG：skip（无候选消费）。
+- 步骤7 内联自检 5 项全过：board mtime<24h / 矩阵 hs1800 非空(76/96) / 🔴月报 **2026-12** 存在（跨月已切） / 信号注册表存在 / hypothesized 维持 63（步骤1 跳过满足）。未写 health_status.json。
+  - 仍待主理人（勿自行拍板）：① f0010a PIT 复查（已交付读脏列，交人工）；② f0098a/f0099a 冗余twin 是否合并/保留作参考；③ i20261015-003 极端应计同质化 f0068a 是否正式归档；④ 63 条 hypothesized data_blocked/meta 项是否接入新源或归档；⑤ ⚠ P4 矩阵 hs1800 76/96——确认 universe_hint 缺陷是否已真正修复；⑥ 全局冗余矩阵 100×100 仍停 10-15；⑦ 历史冗余对回退/合并；PBO 恒 null（真缺口）。
 
 ### 2026-11-30 晚 推进器（cron 自动 · 第60轮 · 常规维护轮：步骤1 无干净候选 skip(K=0) + PIT体检零新脏读(f0010a已交付不自动重测) + P4矩阵hs1800 76/96 + P5基线age10.99天<30 skip + 月报2026-11重刷 + 双线例行自检全过）
 
